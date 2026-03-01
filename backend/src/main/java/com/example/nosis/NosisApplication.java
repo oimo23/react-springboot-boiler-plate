@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @MapperScan("com.example.nosis.infrastructure.persistence.mybatis")
 public class NosisApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(NosisApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(NosisApplication.class, args);
+  }
 }

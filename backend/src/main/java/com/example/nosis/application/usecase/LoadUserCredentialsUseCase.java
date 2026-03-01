@@ -11,17 +11,15 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class LoadUserCredentialsUseCase {
 
-    private final AppUserRepository appUserRepository;
+  private final AppUserRepository appUserRepository;
 
-    public UserCredentialsOutput execute(String username) {
-        AppUser appUser = appUserRepository.findByUsername(username)
+  public UserCredentialsOutput execute(String username) {
+    AppUser appUser =
+        appUserRepository
+            .findByUsername(username)
             .orElseThrow(() -> new UserNotFoundException(username));
 
-        return new UserCredentialsOutput(
-            appUser.getUsername(),
-            appUser.getPassword(),
-            appUser.isEnabled(),
-            appUser.getRole()
-        );
-    }
+    return new UserCredentialsOutput(
+        appUser.getUsername(), appUser.getPassword(), appUser.isEnabled(), appUser.getRole());
+  }
 }

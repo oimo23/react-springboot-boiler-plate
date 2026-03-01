@@ -8,17 +8,17 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class AppUser {
-    private Long id;
-    private String name;
-    private String username;
-    private String password;
-    private boolean enabled;
-    private String role;
+  private Long id;
+  private String name;
+  private String username;
+  private String password;
+  private boolean enabled;
+  private String role;
 
-    public String resolveDisplayName() {
-        if (name != null && !name.isBlank()) {
-            return name.trim();
-        }
-        return username;
+  public String resolveDisplayName() {
+    if (name != null && !name.isBlank()) {
+      return name.trim();
     }
+    return username;
+  }
 }
