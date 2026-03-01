@@ -4,6 +4,7 @@
 
 ## 構成
 - `backend`: Spring Boot 3.3 / Gradle / PostgreSQL / MyBatis(XML) / Spring Security
+- `backend`: Spring Boot 3.3 / Gradle / PostgreSQL / MyBatis(XML) / Spring Security / Actuator
 - `frontend`: Vite / React / TypeScript / Tailwind / shadcn/ui / TanStack Query
 
 ## 前提
@@ -40,7 +41,7 @@ npm run dev
 
 ## Docker Compose Support（backend）
 - Spring Boot の Docker Compose Support を使用
-- `backend/compose.yaml` を自動検知して PostgreSQL を起動
+- `backend/compose.yaml` を自動検知して PostgreSQL / Prometheus / Grafana を起動
 - `spring.docker.compose.lifecycle-management=start_only` のため、`bootRun` 停止時も DB コンテナは停止しません
 
 ## 実行コマンド
@@ -66,6 +67,12 @@ cd /Users/hushinuki/Desktop/勉強/nosis/backend
 
 # 件数変更
 ./gradlew seedUsers -PseedUserCount=2000
+
+# Actuator health
+curl http://localhost:8080/actuator/health
+
+# Prometheus metrics (Basic認証)
+curl -u admin:password http://localhost:8080/actuator/prometheus
 ```
 
 `check` に含まれるもの:
@@ -120,6 +127,10 @@ VITE_API_BASE_URL=http://localhost:18080
 curl -u admin:password http://localhost:8080/api/me
 curl -u admin:password "http://localhost:8080/api/users?page=0&size=2&name=ali"
 ```
+
+## 監視UI
+- Prometheus: [http://localhost:9090](http://localhost:9090)
+- Grafana: [http://localhost:3000](http://localhost:3000)（`admin` / `admin`）
 
 ## 補足
 - backend 詳細: `/Users/hushinuki/Desktop/勉強/nosis/backend/README.md`

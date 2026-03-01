@@ -1,6 +1,6 @@
 # backend (nosis)
 
-Spring Boot 3.3 + Docker Compose Support + PostgreSQL + MyBatis(XML) + Spring Security + Flyway。
+Spring Boot 3.3 + Docker Compose Support + PostgreSQL + MyBatis(XML) + Spring Security + Flyway + Actuator + Prometheus/Grafana。
 
 ## 要件
 - Java 17+
@@ -51,3 +51,15 @@ curl -u admin:password http://localhost:8080/api/me
 
 ## CORS
 フロント開発用に `http://localhost:5173` を許可しています。
+
+## 可観測性（Actuator + Monitoring）
+- Actuator endpoint:
+  - `GET /actuator/health`（認証不要）
+  - `GET /actuator/info`（認証不要）
+  - `GET /actuator/prometheus`（Basic認証あり）
+- Docker Composeで以下を利用可能:
+  - Prometheus: `http://localhost:9090`
+  - Grafana: `http://localhost:3000`（`admin` / `admin`）
+
+Prometheus は `backend/monitoring/prometheus/prometheus.yml` で backend の
+`/actuator/prometheus` を scrape します。
