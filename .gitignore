@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Build / cache
+**/.gradle/
+**/build/
+**/dist/
+**/node_modules/
+
+# Test artifacts
+.playwright-cli/
+playwright-report/
+**/test-results/
+output/playwright/
+
+# TypeScript
+**/*.tsbuildinfo

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.nosis.infrastructure.persistence.mybatis.AppUserMyBatisMapper">
+
+  <resultMap id="AppUserResultMap" type="com.example.nosis.domain.model.AppUser">
+    <id property="id" column="id" />
+    <result property="name" column="name" />
+    <result property="username" column="username" />
+    <result property="password" column="password" />
+    <result property="enabled" column="enabled" />
+    <result property="role" column="role" />
+  </resultMap>
+
+  <select id="findByUsername" parameterType="string" resultMap="AppUserResultMap">
+    SELECT id, name, username, password, enabled, role
+    FROM app_user
+    WHERE username = #{username}
+  </select>
+
+  <select id="findUsersByName" resultMap="AppUserResultMap">
+    SELECT id, name, username, password, enabled, role
+    FROM app_user
+    <where>
+      <if test="name != null and name != ''">
+        AND LOWER(name) LIKE CONCAT('%', LOWER(#{name}), '%')
+      </if>
+    </where>
+    ORDER BY id ASC
+    LIMIT #{limit}
+    OFFSET #{offset}
+  </select>
+
+  <select id="countUsersByName" resultType="long">
+    SELECT COUNT(*)
+    FROM app_user
+    <where>
+      <if test="name != null and name != ''">
+        AND LOWER(name) LIKE CONCAT('%', LOWER(#{name}), '%')
+      </if>
+    </where>
+  </select>
+
+</mapper>
