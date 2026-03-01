@@ -1,9 +1,9 @@
 package com.example.nosis.application.usecase;
 
 import com.example.nosis.application.usecase.dto.UserCredentialsOutput;
+import com.example.nosis.application.usecase.repository.UserRepository;
 import com.example.nosis.domain.exception.UserNotFoundException;
 import com.example.nosis.domain.model.AppUser;
-import com.example.nosis.infrastructure.repository.AppUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,11 +11,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class LoadUserCredentialsUseCase {
 
-  private final AppUserRepository appUserRepository;
+  private final UserRepository userRepository;
 
   public UserCredentialsOutput execute(String username) {
     AppUser appUser =
-        appUserRepository
+        userRepository
             .findByUsername(username)
             .orElseThrow(() -> new UserNotFoundException(username));
 

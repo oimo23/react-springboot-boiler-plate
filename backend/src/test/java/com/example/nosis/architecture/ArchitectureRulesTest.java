@@ -54,6 +54,8 @@ class ArchitectureRulesTest {
   static final ArchRule repositories_should_be_in_infrastructure_repository_package =
       classes()
           .that()
+          .areNotInterfaces()
+          .and()
           .haveSimpleNameEndingWith("Repository")
           .should()
           .resideInAPackage("..infrastructure.repository..");
