@@ -1,5 +1,4 @@
 import { http, HttpResponse } from 'msw'
-import { getApiBaseUrl } from '@/shared/lib/env'
 
 const allUsers = [
   { id: 1, name: 'Administrator', username: 'admin', enabled: true, role: 'ROLE_USER' },
@@ -13,13 +12,13 @@ const paginate = <T,>(items: T[], page: number, size: number) => {
 }
 
 export const handlers = [
-  http.get(`${getApiBaseUrl()}/api/me`, () => {
+  http.get('*/api/me', () => {
     return HttpResponse.json({
       username: 'admin',
       authorities: [{ authority: 'ROLE_USER' }],
     })
   }),
-  http.get(`${getApiBaseUrl()}/api/users`, ({ request }) => {
+  http.get('*/api/users', ({ request }) => {
     const url = new URL(request.url)
     const name = (url.searchParams.get('name') ?? '').trim().toLowerCase()
     const page = Number(url.searchParams.get('page') ?? '0')

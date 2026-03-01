@@ -1,69 +1,24 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useQueryClient } from '@tanstack/react-query'
 import { Alert, AlertDescription, AlertTitle } from '@/shared/ui/alert'
 import { Button } from '@/shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card'
-import { clearAuth, getAuth } from '@/features/auth/logic/auth-store'
-import { fetchMe } from '@/features/auth/api/fetchMe'
-import type { MeResponse } from '@/shared/types/api'
 import { getApiBaseUrl } from '@/shared/lib/env'
-import { DEFAULT_USERS_PAGE_SIZE, normalizeUsersSearchParams } from '@/features/users/logic/users-search-params'
-import { useUsersQuery } from '@/features/users/hooks/useUsersQuery'
 import UsersSearchForm from '@/features/users/components/UsersSearchForm'
 import UsersTable from '@/features/users/components/UsersTable'
 import UsersPagination from '@/features/users/components/UsersPagination'
+import { useUsersPageController } from '@/features/users/hooks/useUsersPageController'
 
 function UsersPage() {
-  const [me, setMe] = useState<MeResponse | null>(null)
-  const [searchName, setSearchName] = useState('')
-  const [queryName, setQueryName] = useState('')
-  const [page, setPage] = useState(0)
-  const navigate = useNavigate()
-  const queryClient = useQueryClient()
-
-  const usersQuery = useUsersQuery(
-    normalizeUsersSearchParams({
-      name: queryName,
-      page,
-      size: DEFAULT_USERS_PAGE_SIZE,
-    }),
-  )
-
-  useEffect(() => {
-    const auth = getAuth()
-    if (!auth) {
-      navigate('/login')
-      return
-    }
-
-    void fetchMe(auth)
-      .then(setMe)
-      .catch(() => {
-        clearAuth()
-        navigate('/login')
-      })
-  }, [navigate])
-
-  const onSearch = async () => {
-    setPage(0)
-    setQueryName(searchName)
-  }
-
-  const onPrev = async () => {
-    setPage((prev) => Math.max(prev - 1, 0))
-  }
-
-  const onNext = async () => {
-    if (!usersQuery.data) return
-    setPage((prev) => (prev + 1 >= usersQuery.data.totalPages ? prev : prev + 1))
-  }
-
-  const onLogout = () => {
-    clearAuth()
-    queryClient.clear()
-    navigate('/login')
-  }
+  const {
+    me,
+    authError,
+    searchName,
+    setSearchName,
+    usersQuery,
+    onSearch,
+    onPrev,
+    onNext,
+    onLogout,
+  } = useUsersPageController()
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8">
@@ -96,6 +51,13 @@ function UsersPage() {
             onChange={setSearchName}
             onSubmit={onSearch}
           />
+
+          {authError && (
+            <Alert variant="destructive">
+              <AlertTitle>Auth error</AlertTitle>
+              <AlertDescription>{authError}</AlertDescription>
+            </Alert>
+          )}
 
           {usersQuery.isError && (
             <Alert variant="destructive">

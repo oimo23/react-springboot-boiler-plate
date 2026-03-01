@@ -13,7 +13,7 @@ describe('useUsersQuery', () => {
     setAuth('dummy-token')
 
     const { result } = renderHook(
-      () => useUsersQuery({ name: 'ali', page: 0, size: 2 }),
+      () => useUsersQuery({ name: 'ali', page: 0, size: 2 }, 'dummy-token'),
       { wrapper: TestQueryProvider },
     )
 
