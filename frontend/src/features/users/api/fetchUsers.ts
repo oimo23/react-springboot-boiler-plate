@@ -1,7 +1,7 @@
 import { getApiBaseUrl } from '@/shared/lib/env'
 import { fetchJson } from '@/shared/lib/http'
 import type { UsersPageResponse } from '@/shared/types/api'
-import type { UsersSearchParams } from '@/features/users/logic/users-search-params'
+import type { UsersSearchParams } from '@/features/users/logic/usersSearchParams'
 
 export function fetchUsers(params: UsersSearchParams, basicAuth: string): Promise<UsersPageResponse> {
   const query = new URLSearchParams({

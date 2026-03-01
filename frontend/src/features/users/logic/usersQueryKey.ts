@@ -1,4 +1,4 @@
-import type { UsersSearchParams } from './users-search-params'
+import type { UsersSearchParams } from './usersSearchParams'
 
 export function usersQueryKey(params: UsersSearchParams) {
   return ['users', params] as const

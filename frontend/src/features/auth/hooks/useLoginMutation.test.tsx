@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { clearAuth, getAuth } from '@/features/auth/logic/auth-store'
+import { clearAuth, getAuth } from '@/features/auth/logic/authStore'
 import { useLoginMutation } from '@/features/auth/hooks/useLoginMutation'
 import type { MeResponse } from '@/shared/types/api'
 

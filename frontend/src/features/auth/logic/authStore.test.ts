@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { clearAuth, getAuth, setAuth, subscribeAuth } from '@/features/auth/logic/auth-store'
+import { clearAuth, getAuth, setAuth, subscribeAuth } from '@/features/auth/logic/authStore'
 
 describe('auth-store', () => {
   afterEach(() => {

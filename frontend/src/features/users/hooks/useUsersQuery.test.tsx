@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { describe, expect, it, afterEach } from 'vitest'
 import { TestQueryProvider } from '@/shared/test/test-query-client'
-import { setAuth, clearAuth } from '@/features/auth/logic/auth-store'
+import { setAuth, clearAuth } from '@/features/auth/logic/authStore'
 import { useUsersQuery } from '@/features/users/hooks/useUsersQuery'
 
 describe('useUsersQuery', () => {

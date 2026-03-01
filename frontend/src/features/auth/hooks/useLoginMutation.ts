@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { fetchMe } from '@/features/auth/api/fetchMe'
-import { setAuth } from '@/features/auth/logic/auth-store'
+import { setAuth } from '@/features/auth/logic/authStore'
 
 export function useLoginMutation() {
   return useMutation({

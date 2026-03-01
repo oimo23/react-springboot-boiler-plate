@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeUsersSearchParams } from '@/features/users/logic/users-search-params'
+import { normalizeUsersSearchParams } from '@/features/users/logic/usersSearchParams'
 
 describe('normalizeUsersSearchParams', () => {
   it('trims name and normalizes invalid page/size', () => {

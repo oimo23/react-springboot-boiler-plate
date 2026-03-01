@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { clearAuth, getAuth } from '@/features/auth/logic/auth-store'
+import { clearAuth, getAuth } from '@/features/auth/logic/authStore'
 import { fetchMe } from '@/features/auth/api/fetchMe'
-import { DEFAULT_USERS_PAGE_SIZE, normalizeUsersSearchParams } from '@/features/users/logic/users-search-params'
+import { DEFAULT_USERS_PAGE_SIZE, normalizeUsersSearchParams } from '@/features/users/logic/usersSearchParams'
 import { useUsersQuery } from '@/features/users/hooks/useUsersQuery'
 import type { MeResponse } from '@/shared/types/api'
 
