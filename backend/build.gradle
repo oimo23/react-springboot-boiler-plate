@@ -51,6 +51,7 @@ dependencies {
     implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4'
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation 'net.datafaker:datafaker:2.4.2'
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql'
@@ -77,10 +78,18 @@ tasks.named('jacocoTestReport') {
         xml.required = true
         html.required = true
     }
+    classDirectories.setFrom(sourceSets.main.output.asFileTree.matching {
+        exclude 'com/example/nosis/tools/**'
+        exclude 'com/example/nosis/infrastructure/seed/**'
+    })
 }
 
 tasks.named('jacocoTestCoverageVerification') {
     dependsOn tasks.named('test')
+    classDirectories.setFrom(sourceSets.main.output.asFileTree.matching {
+        exclude 'com/example/nosis/tools/**'
+        exclude 'com/example/nosis/infrastructure/seed/**'
+    })
     violationRules {
         rule {
             element = 'BUNDLE'
@@ -101,4 +110,21 @@ tasks.named('jacocoTestCoverageVerification') {
 tasks.named('check') {
     dependsOn tasks.named('spotlessCheck')
     dependsOn tasks.named('jacocoTestCoverageVerification')
+}
+
+tasks.register('seedUsers', JavaExec) {
+    group = 'application'
+    description = 'Seed Japanese dummy users outside Flyway'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.nosis.tools.UserSeederApplication'
+
+    def count = project.findProperty('seedUserCount') ?: '1000'
+    def prefix = project.findProperty('seedUsernamePrefix') ?: 'seed_user_'
+    def reset = project.findProperty('seedResetExisting') ?: 'true'
+    def password = project.findProperty('seedDefaultPassword') ?: 'password'
+
+    args "--app.seed.user-count=${count}",
+         "--app.seed.username-prefix=${prefix}",
+         "--app.seed.reset-existing=${reset}",
+         "--app.seed.default-password=${password}"
 }

@@ -60,6 +60,12 @@ cd /Users/hushinuki/Desktop/勉強/nosis/backend
 
 # 自動フォーマット
 ./gradlew spotlessApply
+
+# 日本語名のダミーユーザーを投入（既定1000件）
+./gradlew seedUsers
+
+# 件数変更
+./gradlew seedUsers -PseedUserCount=2000
 ```
 
 `check` に含まれるもの:
