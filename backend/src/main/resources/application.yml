@@ -6,7 +6,7 @@ spring:
       lifecycle-management: start_only
   sql:
     init:
-      mode: always
+      mode: never
 mybatis:
   mapper-locations: classpath:mappers/*.xml
   type-aliases-package: com.example.nosis.domain.model

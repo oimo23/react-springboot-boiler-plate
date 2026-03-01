@@ -20,8 +20,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers
 @SpringBootTest
 @AutoConfigureMockMvc
-@TestPropertySource(
-    properties = {"spring.docker.compose.enabled=false", "spring.sql.init.mode=always"})
+@TestPropertySource(properties = {"spring.docker.compose.enabled=false"})
 class UsersApiIntegrationTest {
 
   @Container
