@@ -11,6 +11,53 @@ export class HttpError extends Error {
   }
 }
 
+export function resolveHttpErrorMessage(error: unknown): string {
+  if (error instanceof HttpError) {
+    if (error.body && typeof error.body === 'object' && 'message' in error.body) {
+      const message = (error.body as { message?: unknown }).message
+      if (typeof message === 'string' && message.trim() !== '') {
+        return message
+      }
+    }
+    return error.message
+  }
+
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  return 'Unexpected error'
+}
+
+export function resolveHttpErrorDetails(error: unknown): string[] {
+  if (!(error instanceof HttpError)) {
+    return []
+  }
+
+  if (!error.body || typeof error.body !== 'object' || !('errors' in error.body)) {
+    return []
+  }
+
+  const errors = (error.body as { errors?: unknown }).errors
+  if (!Array.isArray(errors)) {
+    return []
+  }
+
+  return errors
+    .flatMap((item) => {
+      if (!item || typeof item !== 'object') {
+        return []
+      }
+      const field = 'field' in item ? String((item as { field: unknown }).field) : ''
+      const message = 'message' in item ? String((item as { message: unknown }).message) : ''
+      if (message.trim() === '') {
+        return []
+      }
+      return field.trim() === '' ? [message] : [`${field}: ${message}`]
+    })
+    .slice(0, 3)
+}
+
 export async function fetchJson<T>(input: RequestInfo | URL, init?: RequestInit): Promise<T> {
   let response: Response
   try {

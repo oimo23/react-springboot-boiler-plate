@@ -11,4 +11,6 @@ public interface UserRepository {
   List<AppUser> findUsersByName(String name, int limit, int offset);
 
   long countUsersByName(String name);
+
+  int updateUserName(Long id, String name);
 }

@@ -2,6 +2,7 @@ package com.example.nosis.integration;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
@@ -54,5 +56,30 @@ class UsersApiIntegrationTest {
         .andExpect(jsonPath("$.totalPages").value(1))
         .andExpect(jsonPath("$.items[0].name").value("Alice Tanaka"))
         .andExpect(jsonPath("$.items[0].username").value("alice"));
+  }
+
+  @Test
+  void updateUserNameApi_returnsUpdatedName() throws Exception {
+    mockMvc
+        .perform(
+            put("/api/users/{id}/name", 1)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"  山田 太郎  \"}")
+                .with(httpBasic("admin", "password")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value(1))
+        .andExpect(jsonPath("$.name").value("山田 太郎"));
+  }
+
+  @Test
+  void updateUserNameApi_returnsValidationErrorWhenNameIsBlank() throws Exception {
+    mockMvc
+        .perform(
+            put("/api/users/{id}/name", 1)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"   \"}")
+                .with(httpBasic("admin", "password")))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
   }
 }

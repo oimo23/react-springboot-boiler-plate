@@ -11,4 +11,6 @@ public interface AppUserMyBatisMapper {
       @Param("name") String name, @Param("limit") int limit, @Param("offset") int offset);
 
   long countUsersByName(@Param("name") String name);
+
+  int updateUserName(@Param("id") Long id, @Param("name") String name);
 }

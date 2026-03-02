@@ -40,4 +40,36 @@ export const handlers = [
       totalPages,
     })
   }),
+  http.put('*/api/users/:id/name', async ({ params, request }) => {
+    const id = Number(params.id)
+    const body = (await request.json()) as { name?: string }
+    const name = (body.name ?? '').trim()
+
+    if (!Number.isInteger(id) || id <= 0) {
+      return HttpResponse.json(
+        {
+          code: 'VALIDATION_ERROR',
+          message: 'Validation failed',
+          errors: [{ field: 'id', message: 'id must be positive' }],
+        },
+        { status: 400 },
+      )
+    }
+
+    if (name.length === 0) {
+      return HttpResponse.json(
+        {
+          code: 'VALIDATION_ERROR',
+          message: 'Validation failed',
+          errors: [{ field: 'name', message: 'name must not be blank' }],
+        },
+        { status: 400 },
+      )
+    }
+
+    return HttpResponse.json({
+      id,
+      name,
+    })
+  }),
 ]

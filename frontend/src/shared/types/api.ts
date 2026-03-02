@@ -18,3 +18,19 @@ export type UsersPageResponse = {
   totalElements: number
   totalPages: number
 }
+
+export type UserNameUpdateResponse = {
+  id: number
+  name: string
+}
+
+export type ApiFieldErrorResponse = {
+  field: string
+  message: string
+}
+
+export type ApiErrorResponse = {
+  code: string
+  message: string
+  errors: ApiFieldErrorResponse[]
+}

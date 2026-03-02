@@ -6,8 +6,10 @@ import UsersSearchForm from '@/features/users/components/UsersSearchForm'
 import UsersTable from '@/features/users/components/UsersTable'
 import UsersPagination from '@/features/users/components/UsersPagination'
 import { useUsersPageController } from '@/features/users/hooks/useUsersPageController'
+import { useNavigate } from 'react-router-dom'
 
 function UsersPage() {
+  const navigate = useNavigate()
   const {
     me,
     authError,
@@ -29,7 +31,14 @@ function UsersPage() {
               <CardTitle>users/search</CardTitle>
               <CardDescription>name search + paging</CardDescription>
             </div>
-            <Button variant="outline" onClick={onLogout}>Logout</Button>
+            <div className="flex gap-2">
+              <Button variant="secondary" onClick={() => navigate('/users/name')}>
+                Edit Name
+              </Button>
+              <Button variant="outline" onClick={onLogout}>
+                Logout
+              </Button>
+            </div>
           </div>
         </CardHeader>
 

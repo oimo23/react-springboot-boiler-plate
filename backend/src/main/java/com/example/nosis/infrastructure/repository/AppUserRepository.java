@@ -28,4 +28,9 @@ public class AppUserRepository implements UserRepository {
   public long countUsersByName(String name) {
     return appUserMyBatisMapper.countUsersByName(name);
   }
+
+  @Override
+  public int updateUserName(Long id, String name) {
+    return appUserMyBatisMapper.updateUserName(id, name);
+  }
 }
