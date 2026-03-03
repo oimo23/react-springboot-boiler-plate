@@ -28,3 +28,12 @@ output/playwright/
 
 # TypeScript
 **/*.tsbuildinfo
+
+docs/
+
+# Terraform local/sensitive files
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/*.auto.tfvars
